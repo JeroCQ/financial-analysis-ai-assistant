@@ -1,6 +1,22 @@
 # Finance Analyst Assistant
 
-A reviewable Streamlit prototype for Meridian Instruments. Gemini interprets a question and chooses one bounded tool; Python/Pandas performs every financial calculation and returns evidence, caveats, and a trace.
+A Streamlit prototype for asking natural-language questions about a sample ledger. Gemini chooses one bounded tool; Python and Pandas do the calculations and return the underlying evidence.
+
+**Key engineering decision:** the model never calculates financial totals. If the data needed for an answer is missing, the result is partial or insufficient instead of treating a missing value as zero.
+
+[Architecture](ARCHITECTURE.md) · [Evaluation cases](evals/questions.json) · [Sample traces](traces/samples/) · [Development notes](NOTES.md)
+
+## Review the checks
+
+After installing the project using the setup below, these checks do not need a Gemini API key:
+
+```bash
+python evals/run.py --data .
+python evals/reference_check.py
+python -m pytest
+```
+
+The live Gemini routing suite is separate and requires evaluator credentials. This repository is a prototype, not a production financial system.
 
 ## Windows setup (PowerShell)
 
